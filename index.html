@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="ui-overlay">
+            <div class="score">Score: <span id="score">0</span></div>
+            <div class="lives">Lives: <span id="lives">3</span></div>
+        </div>
+        <div class="boost-indicators">
+            <div class="boost-item" id="shieldBoost" style="display: none;">
+                <span class="boost-icon">🛡️</span>
+                <span class="boost-label">Shield</span>
+            </div>
+            <div class="boost-item" id="fastShootingBoost" style="display: none;">
+                <span class="boost-icon">⚡</span>
+                <span class="boost-label">Fast Shooting</span>
+            </div>
+        </div>
+        <div class="boss-health-container" id="bossHealthContainer" style="display: none;">
+            <div class="boss-label">BOSS</div>
+            <div class="boss-health-bar">
+                <div class="boss-health-fill" id="bossHealthFill"></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="start-screen" id="startScreen">
+            <h1>SPACE SHOOTER</h1>
+            <p>Use WASD or Arrow Keys to move</p>
+            <p>Click or Spacebar to shoot</p>
+            <button id="startButton">Start Game</button>
+        </div>
+        
+        <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+            <h1>GAME OVER</h1>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button id="restartButton">Play Again</button>
+        </div>
+        
+        <div class="console-container" id="consoleContainer" style="display: none;">
+            <div class="console-header">
+                <span>Developer Console</span>
+                <button class="console-close" id="consoleClose">×</button>
+            </div>
+            <div class="console-body">
+                <div class="console-output" id="consoleOutput">
+                    <div class="console-line">Type 'god' to enable god mode</div>
+                </div>
+                <div class="console-input-container">
+                    <span class="console-prompt">&gt;</span>
+                    <input type="text" class="console-input" id="consoleInput" placeholder="Enter cheat code..." autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
+
